@@ -1,0 +1,85 @@
+# Generate the Xcode project with:  brew install xcodegen && xcodegen generate
+name: SenderSeal
+
+options:
+  bundleIdPrefix: com.example
+  deploymentTarget:
+    macOS: "13.0"
+  createIntermediateGroups: true
+
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    CODE_SIGN_STYLE: Automatic
+    DEVELOPMENT_TEAM: ""          # set your Team ID here (or in Xcode → Signing & Capabilities)
+    ENABLE_HARDENED_RUNTIME: YES
+
+packages:
+  SenderSealCore:
+    path: Packages/SenderSealCore
+
+targets:
+  SenderSeal:
+    type: application
+    platform: macOS
+    sources:
+      - App
+      - Shared
+    dependencies:
+      - package: SenderSealCore
+      - target: SenderSealExtension
+        embed: true
+    info:
+      path: App/Info.plist
+      properties:
+        CFBundleDisplayName: SenderSeal
+        LSApplicationCategoryType: public.app-category.utilities
+        SenderSealAppGroup: $(TeamIdentifierPrefix)com.example.SenderSeal
+    entitlements:
+      path: App/SenderSeal.entitlements
+      properties:
+        com.apple.security.app-sandbox: true
+        com.apple.security.application-groups:
+          - $(TeamIdentifierPrefix)com.example.SenderSeal
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.example.SenderSeal
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+    scheme: {}
+
+  SenderSealExtension:
+    type: app-extension
+    platform: macOS
+    sources:
+      - Extension
+      - Shared
+    dependencies:
+      - package: SenderSealCore
+      - sdk: MailKit.framework
+    info:
+      path: Extension/Info.plist
+      properties:
+        CFBundleDisplayName: SenderSeal
+        CFBundleIconName: AppIcon
+        NSHumanReadableDescription: Shows SPF, DKIM and DMARC results for incoming mail.
+        SenderSealAppGroup: $(TeamIdentifierPrefix)com.example.SenderSeal
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.email.extension
+          NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).MailExtension
+          NSExtensionAttributes:
+            MEExtensionCapabilities:
+              - MEMessageSecurityHandler
+              - MEMessageActionHandler
+    entitlements:
+      path: Extension/SenderSealExtension.entitlements
+      properties:
+        com.apple.security.app-sandbox: true
+        com.apple.security.application-groups:
+          - $(TeamIdentifierPrefix)com.example.SenderSeal
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.example.SenderSeal.MailExtension
+        # Mail → Settings → Extensions shows the extension bundle's own icon
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon

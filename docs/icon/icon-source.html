@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html><head><style>html,body{margin:0;background:transparent}</style></head><body>
+<svg id="icon" xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3B6FE0"/>
+      <stop offset="1" stop-color="#1D3FA6"/>
+    </linearGradient>
+    <linearGradient id="env" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#E4EAF7"/>
+    </linearGradient>
+    <linearGradient id="seal" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3DDC6E"/>
+      <stop offset="1" stop-color="#1FA94A"/>
+    </linearGradient>
+    <filter id="sh" x="-20%" y="-20%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#000" flood-opacity="0.28"/>
+    </filter>
+    <filter id="sh2" x="-20%" y="-20%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#0B1F5C" flood-opacity="0.45"/>
+    </filter>
+  </defs>
+
+  <!-- macOS icon grid: 824x824 rounded square centred on a 1024 canvas -->
+  <g filter="url(#sh)">
+    <rect x="100" y="100" width="824" height="824" rx="185" fill="url(#bg)"/>
+  </g>
+  <rect x="100" y="100" width="824" height="824" rx="185" fill="none" stroke="#FFFFFF" stroke-opacity="0.12" stroke-width="4"/>
+
+  <!-- envelope -->
+  <g filter="url(#sh2)">
+    <rect x="215" y="300" width="560" height="390" rx="48" fill="url(#env)"/>
+  </g>
+  <path d="M240 330 L495 520 L750 330" fill="none" stroke="#9FB0D6" stroke-width="28" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- seal: scalloped badge with check -->
+  <g filter="url(#sh2)" transform="translate(690 650)">
+    <path id="badge" fill="url(#seal)" stroke="#FFFFFF" stroke-width="18" stroke-linejoin="round" d=""/>
+    <path d="M-62 4 L-18 48 L66 -42" fill="none" stroke="#FFFFFF" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>
+<script>
+  // scalloped circle: 12 bumps
+  const n = 12, R = 150, r = 128, pts = [];
+  for (let i = 0; i < n * 2; i++) {
+    const a = (Math.PI * i) / n - Math.PI / 2;
+    const rad = i % 2 === 0 ? R : r;
+    pts.push([Math.cos(a) * rad, Math.sin(a) * rad]);
+  }
+  let d = `M${pts[0][0]} ${pts[0][1]}`;
+  for (let i = 1; i <= pts.length; i++) {
+    const p = pts[i % pts.length], prev = pts[i - 1];
+    const ma = Math.atan2((prev[1] + p[1]) / 2, (prev[0] + p[0]) / 2);
+    const cr = (i % 2 === 0 ? R : r) + 6;
+    d += ` Q${Math.cos(ma) * (R + 12)} ${Math.sin(ma) * (R + 12)} ${p[0]} ${p[1]}`;
+  }
+  document.getElementById('badge').setAttribute('d', d + 'Z');
+</script>
+</body></html>
