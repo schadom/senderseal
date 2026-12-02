@@ -2,7 +2,7 @@
 
 A MailKit extension for Apple Mail that shows whether a message's sender is authenticated, using **SPF, DKIM and DMARC**. It reads these results from the `Authentication-Results` header that your own mail server adds.
 
-> Status: **prototype**. The parsing and evaluation logic is unit-tested.
+> Status: **prototype**. The parsing and evaluation logic is unit-tested. The extension works on Apple Mail 16.0.
 
 ![SenderSeal banner and details panel in Apple Mail (mockup)](docs/screenshot.png)
 
