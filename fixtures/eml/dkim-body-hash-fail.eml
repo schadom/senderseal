@@ -1,0 +1,7 @@
+Authentication-Results: mx1.example.com; dkim=fail (body hash did not verify) header.d=shop.example
+From: info@shop.example
+Subject: Modified in transit
+
+Hello,
+
+this is a SenderSeal test message.

@@ -1,0 +1,7 @@
+Authentication-Results: mx1.example.com; dkim=pass header.d=mail.shop.example
+From: Shop <info@shop.example>
+Subject: Aligned subdomain signature
+
+Hello,
+
+this is a SenderSeal test message.

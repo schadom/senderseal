@@ -1,0 +1,7 @@
+Authentication-Results: mx1.example.com 1; none
+From: someone@example.com
+Subject: Server checked nothing
+
+Hello,
+
+this is a SenderSeal test message.

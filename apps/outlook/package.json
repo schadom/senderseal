@@ -1,0 +1,29 @@
+{
+  "name": "senderseal-outlook",
+  "version": "0.1.0",
+  "private": true,
+  "description": "SenderSeal for Outlook: shows SPF, DKIM and DMARC results for the open message.",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "watch": "node scripts/build.mjs --watch",
+    "serve": "node scripts/serve.mjs",
+    "dev": "node scripts/build.mjs && node scripts/serve.mjs --watch",
+    "certs": "office-addin-dev-certs install",
+    "sideload": "office-addin-debugging start manifest.xml desktop --no-debug",
+    "unsideload": "office-addin-debugging stop manifest.xml",
+    "validate": "office-addin-manifest validate manifest.xml",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "@types/office-js": "^1.0.618",
+    "esbuild": "^0.28.2",
+    "office-addin-debugging": "^7.0.1",
+    "office-addin-dev-certs": "^3.0.1",
+    "office-addin-manifest": "^3.0.1",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.2"
+  }
+}

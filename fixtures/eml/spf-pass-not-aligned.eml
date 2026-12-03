@@ -1,0 +1,7 @@
+Authentication-Results: mx1.example.com; spf=pass smtp.mailfrom=bounce.example.net
+From: Carol <carol@example.org>
+Subject: SPF passes for someone else
+
+Hello,
+
+this is a SenderSeal test message.

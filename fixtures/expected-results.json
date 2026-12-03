@@ -1,0 +1,181 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "file": "dmarc-pass-trusted.eml",
+      "description": "DMARC pass in the header added by the trusted MX.",
+      "trustedAuthservIDs": [
+        "mx1.example.com"
+      ],
+      "expect": {
+        "verdict": "verified",
+        "headline": "Sender verified · DMARC pass (example.com)",
+        "fromDomain": "example.com",
+        "fromTrustedServer": true,
+        "authservID": "mx1.example.com"
+      }
+    },
+    {
+      "file": "forged-results-below-trusted.eml",
+      "description": "A forged pass header lower down must be ignored; the trusted MX says DMARC fail.",
+      "trustedAuthservIDs": [
+        "mx1.example.com"
+      ],
+      "expect": {
+        "verdict": "failed",
+        "headline": "Sender not verified · DMARC fail (p=reject)",
+        "fromDomain": "bank.example",
+        "fromTrustedServer": true,
+        "authservID": "mx1.example.com"
+      }
+    },
+    {
+      "file": "only-untrusted-results.eml",
+      "description": "Results exist, but none from a trusted server.",
+      "trustedAuthservIDs": [
+        "mx1.example.com"
+      ],
+      "expect": {
+        "verdict": "unknown",
+        "headline": "No results from a trusted server",
+        "fromDomain": "bank.example",
+        "fromTrustedServer": false,
+        "authservID": null
+      }
+    },
+    {
+      "file": "no-auth-results.eml",
+      "description": "No Authentication-Results header.",
+      "trustedAuthservIDs": [],
+      "expect": {
+        "verdict": "unknown",
+        "headline": "No authentication results",
+        "fromDomain": "example.com",
+        "fromTrustedServer": false,
+        "authservID": null
+      }
+    },
+    {
+      "file": "dkim-pass-not-aligned.eml",
+      "description": "DKIM passes, but for the ESP's domain, not the From domain.",
+      "trustedAuthservIDs": [
+        "mx1.example.com"
+      ],
+      "expect": {
+        "verdict": "weak",
+        "headline": "Signed by mailer.example.net, not by shop.example",
+        "fromDomain": "shop.example",
+        "fromTrustedServer": true
+      }
+    },
+    {
+      "file": "aligned-subdomain-no-trust-list.eml",
+      "description": "Relaxed alignment via a subdomain; no trusted list, so the topmost header is used and flagged.",
+      "trustedAuthservIDs": [],
+      "expect": {
+        "verdict": "verified",
+        "headline": "Sender verified · DKIM signed by mail.shop.example",
+        "fromDomain": "shop.example",
+        "fromTrustedServer": false,
+        "authservID": "mx1.example.com"
+      }
+    },
+    {
+      "file": "dkim-body-hash-fail.eml",
+      "description": "Broken DKIM signature.",
+      "trustedAuthservIDs": [],
+      "expect": {
+        "verdict": "failed",
+        "headline": "Authentication failed · invalid DKIM signature",
+        "fromDomain": "shop.example"
+      }
+    },
+    {
+      "file": "microsoft365-no-authserv-id.eml",
+      "description": "Exchange Online omits the authserv-id; CRLF line endings and folding.",
+      "trustedAuthservIDs": [],
+      "expect": {
+        "verdict": "verified",
+        "headline": "Sender verified · DMARC pass (example.com)",
+        "fromDomain": "example.com",
+        "fromTrustedServer": false,
+        "authservID": null
+      }
+    },
+    {
+      "file": "spf-only-aligned.eml",
+      "description": "No DKIM or DMARC, but SPF passes for an aligned domain.",
+      "trustedAuthservIDs": [
+        "mx1.example.com"
+      ],
+      "expect": {
+        "verdict": "verified",
+        "headline": "Sender verified · SPF pass for example.org",
+        "fromDomain": "example.org",
+        "fromTrustedServer": true
+      }
+    },
+    {
+      "file": "spf-fail.eml",
+      "description": "SPF hard fail.",
+      "trustedAuthservIDs": [
+        "mx1.example.com"
+      ],
+      "expect": {
+        "verdict": "failed",
+        "headline": "Authentication failed · SPF fail for example.org",
+        "fromDomain": "example.org"
+      }
+    },
+    {
+      "file": "spf-pass-not-aligned.eml",
+      "description": "SPF passes for a different organizational domain.",
+      "trustedAuthservIDs": [
+        "mx1.example.com"
+      ],
+      "expect": {
+        "verdict": "weak",
+        "headline": "SPF pass for bounce.example.net, not aligned with example.org",
+        "fromDomain": "example.org"
+      }
+    },
+    {
+      "file": "multi-label-suffix-aligned.eml",
+      "description": "co.at is a multi-label suffix; a leading-dot trust entry matches subdomains.",
+      "trustedAuthservIDs": [
+        ".example.com"
+      ],
+      "expect": {
+        "verdict": "verified",
+        "headline": "Sender verified · DKIM signed by news.shop.co.at",
+        "fromDomain": "shop.co.at",
+        "fromTrustedServer": true
+      }
+    },
+    {
+      "file": "dmarc-fail-policy-property.eml",
+      "description": "Policy given as the RFC 8601 policy.dmarc property; tab-folded, CRLF.",
+      "trustedAuthservIDs": [
+        "mx1.example.com"
+      ],
+      "expect": {
+        "verdict": "failed",
+        "headline": "Sender not verified · DMARC fail (p=quarantine)",
+        "fromDomain": "shop.example"
+      }
+    },
+    {
+      "file": "nothing-checked.eml",
+      "description": "Trusted server reports `none`.",
+      "trustedAuthservIDs": [
+        "mx1.example.com"
+      ],
+      "expect": {
+        "verdict": "weak",
+        "headline": "Sender not authenticated",
+        "fromDomain": "example.com",
+        "fromTrustedServer": true
+      }
+    }
+  ]
+}

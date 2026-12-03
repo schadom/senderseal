@@ -1,0 +1,95 @@
+:root {
+  color-scheme: light dark;
+  --fg: #1b1b1b;
+  --muted: #616161;
+  --line: #e0e0e0;
+  --bg: #ffffff;
+  --verified-bg: #dff6dd;
+  --verified-fg: #0e700e;
+  --weak-bg: #fff4ce;
+  --weak-fg: #835b00;
+  --failed-bg: #fde7e9;
+  --failed-fg: #a4262c;
+  --unknown-bg: #f3f2f1;
+  --unknown-fg: #605e5c;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fg: #f3f2f1;
+    --muted: #bdbdbd;
+    --line: #3b3a39;
+    --bg: #1f1f1f;
+    --verified-bg: #0e3a0e;
+    --verified-fg: #9fd89f;
+    --weak-bg: #3d3000;
+    --weak-fg: #ffd335;
+    --failed-bg: #442726;
+    --failed-fg: #f1707b;
+    --unknown-bg: #2b2a29;
+    --unknown-fg: #c8c6c4;
+  }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding: 12px;
+  font: 13px/1.45 "Segoe UI", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  color: var(--fg);
+  background: var(--bg);
+}
+
+.status {
+  border-radius: 6px;
+  padding: 12px;
+  text-align: center;
+  margin-bottom: 12px;
+}
+.status__glyph { font-size: 22px; line-height: 1; margin-bottom: 4px; }
+.status__headline { font-weight: 600; }
+.status__source { font-size: 12px; margin-top: 4px; opacity: 0.85; }
+.status--verified { background: var(--verified-bg); color: var(--verified-fg); }
+.status--weak { background: var(--weak-bg); color: var(--weak-fg); }
+.status--failed { background: var(--failed-bg); color: var(--failed-fg); }
+.status--unknown { background: var(--unknown-bg); color: var(--unknown-fg); }
+
+.checks dl { margin: 0; }
+.check { border-top: 1px solid var(--line); padding: 6px 0; }
+.check__row { display: flex; justify-content: space-between; gap: 8px; }
+.check__name { font-weight: 600; }
+.check__detail { color: var(--muted); font-size: 12px; overflow-wrap: anywhere; margin: 0; }
+.pass { color: var(--verified-fg); }
+.fail { color: var(--failed-fg); }
+.other { color: var(--weak-fg); }
+
+details { border-top: 1px solid var(--line); padding: 8px 0; }
+summary { cursor: pointer; font-weight: 600; }
+pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: 11px;
+  color: var(--muted);
+  margin: 8px 0 0;
+}
+.hint { color: var(--muted); font-size: 12px; }
+textarea {
+  width: 100%;
+  font: 12px/1.4 Consolas, Menlo, monospace;
+  color: var(--fg);
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 6px;
+}
+.settings__actions { display: flex; align-items: center; gap: 8px; margin-top: 6px; }
+button {
+  font: inherit;
+  padding: 4px 12px;
+  border-radius: 4px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--fg);
+  cursor: pointer;
+}

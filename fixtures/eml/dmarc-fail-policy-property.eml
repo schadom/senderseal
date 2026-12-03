@@ -1,0 +1,11 @@
+Received: from mail.example.net (mail.example.net [198.51.100.7])
+	by mx1.example.com; Thu, 03 Dec 2026 21:00:00 +0100
+Authentication-Results: mx1.example.com;
+	dkim=pass header.d=example.net;
+	dmarc=fail policy.dmarc=quarantine header.from=shop.example
+From: shop.example <info@shop.example>
+Subject: DMARC fail with policy.dmarc
+
+Hello,
+
+this is a SenderSeal test message.

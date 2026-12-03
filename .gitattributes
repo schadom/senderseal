@@ -1,0 +1,2 @@
+# Test mails must reach the parsers byte for byte (some use CRLF on purpose).
+fixtures/eml/*.eml -text

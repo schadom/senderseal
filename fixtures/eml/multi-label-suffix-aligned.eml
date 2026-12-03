@@ -1,0 +1,7 @@
+Authentication-Results: mx1.example.com; dkim=pass header.d=news.shop.co.at
+From: Shop <info@shop.co.at>
+Subject: Multi-label public suffix
+
+Hello,
+
+this is a SenderSeal test message.

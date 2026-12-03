@@ -1,0 +1,8 @@
+Authentication-Results: mx1.example.com; dkim=pass header.d=mailer.example.net;
+ spf=pass smtp.mailfrom=bounces.mailer.example.net
+From: Newsletter <news@shop.example>
+Subject: Sent through an email service provider
+
+Hello,
+
+this is a SenderSeal test message.

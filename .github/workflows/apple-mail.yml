@@ -1,8 +1,16 @@
-name: CI
+name: Apple Mail
 
 on:
   push:
+    paths:
+      - "apps/apple-mail/**"
+      - "fixtures/**"
+      - ".github/workflows/apple-mail.yml"
   pull_request:
+    paths:
+      - "apps/apple-mail/**"
+      - "fixtures/**"
+      - ".github/workflows/apple-mail.yml"
 
 jobs:
   core-tests-linux:
@@ -11,11 +19,14 @@ jobs:
     container: swift:6.0
     steps:
       - uses: actions/checkout@v4
-      - run: swift test --package-path Packages/SenderSealCore
+      - run: swift test --package-path apps/apple-mail/Packages/SenderSealCore
 
   macos-build:
     name: Core tests + app build (macOS)
     runs-on: macos-15
+    defaults:
+      run:
+        working-directory: apps/apple-mail
     steps:
       - uses: actions/checkout@v4
       - run: swift test --package-path Packages/SenderSealCore

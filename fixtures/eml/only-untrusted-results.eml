@@ -1,0 +1,7 @@
+Authentication-Results: evil.example; dmarc=pass header.from=bank.example
+From: service@bank.example
+Subject: Only an untrusted server vouches for this
+
+Hello,
+
+this is a SenderSeal test message.

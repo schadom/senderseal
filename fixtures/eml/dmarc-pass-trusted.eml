@@ -1,0 +1,11 @@
+Authentication-Results: mx1.example.com; dkim=pass header.d=example.com header.s=sel2026;
+ spf=pass smtp.mailfrom=alice@example.com; dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=example.com
+From: Alice Example <alice@example.com>
+To: bob@example.org
+Subject: DMARC pass from a trusted server
+Date: Thu, 03 Dec 2026 21:48:00 +0100
+Message-ID: <fixture-1@example.com>
+
+Hello,
+
+this is a SenderSeal test message.

@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SenderSeal</title>
+    <script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"></script>
+    <link rel="stylesheet" href="taskpane.css" />
+  </head>
+  <body>
+    <main id="app">
+      <section id="status" class="status status--unknown" aria-live="polite">
+        <div class="status__glyph" id="status-glyph">?</div>
+        <div class="status__headline" id="status-headline">Loading…</div>
+        <div class="status__source" id="status-source"></div>
+      </section>
+
+      <section class="checks" aria-label="Checks">
+        <dl id="checks"></dl>
+      </section>
+
+      <details class="raw">
+        <summary>Authentication-Results used</summary>
+        <pre id="raw-results">–</pre>
+      </details>
+
+      <details class="settings" id="settings">
+        <summary>Trusted servers</summary>
+        <p class="hint">
+          authserv-ids of your own receiving servers, one per line. A leading dot matches subdomains
+          (<code>.example.com</code>). If the list is empty, the topmost header is used, which anyone can forge.
+          Exchange Online writes its header without an authserv-id; see the README.
+        </p>
+        <textarea id="trusted" rows="4" spellcheck="false" placeholder="mx1.example.com"></textarea>
+        <div class="settings__actions">
+          <button id="save" type="button">Save</button>
+          <span id="save-state" class="hint" role="status"></span>
+        </div>
+      </details>
+    </main>
+    <script src="taskpane.js"></script>
+  </body>
+</html>

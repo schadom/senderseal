@@ -1,0 +1,7 @@
+Authentication-Results: mx1.example.com; spf=fail smtp.mailfrom=carol@example.org
+From: Carol <carol@example.org>
+Subject: SPF fail
+
+Hello,
+
+this is a SenderSeal test message.
